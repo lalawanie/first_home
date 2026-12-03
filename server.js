@@ -1,5 +1,5 @@
 // =========================================
-// 우주과학 탐험 — 내 컴퓨터용 간단 서버
+// 김요완 과학 탐구실 — 내 컴퓨터용 간단 서버
 // 브라우저는 보안 때문에 파일을 더블클릭해서 열면 CSV를 읽지 못해요.
 // 이 서버로 열면 data 폴더의 CSV 문제 파일을 읽을 수 있어요.
 // 실행: 실행.bat 더블클릭 (또는 터미널에서 node server.js --open)
@@ -104,7 +104,7 @@ function listen(port) {
   server.listen(port, "127.0.0.1", () => {
     const url = `http://localhost:${port}/`;
     console.log("");
-    console.log("  우주과학 탐험 홈페이지가 열렸어요: " + url);
+    console.log("  김요완 과학 탐구실 홈페이지가 열렸어요: " + url);
     console.log("  CSV 문제를 고친 뒤에는 브라우저에서 새로고침(F5)만 하면 돼요.");
     console.log("  끄려면 이 창을 닫거나 Ctrl + C 를 누르세요.");
     console.log("");

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>빅뱅과 우주의 시작 | 김요완 과학 탐구실</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bigbang.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>김요완 과학 탐구실</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="explore.html">우주 탐사</a>
+      <a href="bigbang.html" class="active">빅뱅</a>
+      <a href="observe.html">천체 관측</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>BIG BANG</small>
+    <h1>빅뱅과 우주의 시작</h1>
+    <p>약 138억 년 전, 아주 작고 뜨거운 한 점에서 우주가 시작되었어요. 우주는 지금도 커지고 있어요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <!-- 소개 블록 (한 줄 전체) -->
+      <div class="intro-block bang-intro clickable" data-modal="quiz-modal" data-quiz="bigbang" data-title="빅뱅 퀴즈" data-sfx="bigbang" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="bang-visual"></div>
+        <div>
+          <h3>💥 빅뱅이란?</h3>
+          <p>우주가 아주 작고, 아주 뜨겁고, 아주 빽빽한 상태에서 갑자기 팽창하며 시작되었다는 이론이에요. '폭발'처럼 들리지만 무언가 터져 흩어진 게 아니라, 공간 자체가 늘어나기 시작한 거예요.</p>
+          <span class="quiz-hint">🧩 눌러서 빅뱅 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="빅뱅 알아보기">
+        <button role="tab" id="tab-birth" aria-controls="birth" aria-selected="true" class="active" data-target="birth">
+          <span class="tab-dot birth"></span>우주의 탄생
+        </button>
+        <button role="tab" id="tab-evidence" aria-controls="evidence" aria-selected="false" data-target="evidence">
+          <span class="tab-dot evidence"></span>증거와 미래
+        </button>
+      </nav>
+
+      <!-- 2열: 우주의 탄생 4단계 -->
+      <section class="tab-panel" id="birth" role="tabpanel" aria-labelledby="tab-birth">
+        <h2 class="section-title">우주의 탄생</h2>
+        <p class="group-desc">빅뱅 직후부터 첫 별이 빛나기까지, 우주가 자라난 순서예요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="inflation" data-title="급팽창 퀴즈" data-sfx="inflation" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb inflation"></div>
+            <div class="order">STEP 1 · 1초보다 훨씬 짧은 순간</div>
+            <h3>급팽창</h3>
+            <p>빅뱅 직후 눈 깜짝할 새보다 훨씬 짧은 순간에 우주가 엄청나게 부풀었어요. 원자보다 작던 우주가 순식간에 커졌어요.</p>
+            <dl>
+              <dt>때</dt><dd>빅뱅 직후 아주 잠깐</dd>
+              <dt>일</dt><dd>우주가 갑자기 부풀어요</dd>
+              <dt>영어</dt><dd>인플레이션</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 급팽창 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="atoms" data-title="원자의 탄생 퀴즈" data-sfx="atoms" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb atoms"></div>
+            <div class="order">STEP 2 · 3분 ~ 38만 년</div>
+            <h3>원자의 탄생</h3>
+            <p>우주가 식으면서 처음 3분 동안 수소와 헬륨의 원자핵이 생겼어요. 약 38만 년 뒤에는 전자가 붙어 원자가 되었어요.</p>
+            <dl>
+              <dt>처음 생긴 것</dt><dd>수소, 헬륨</dd>
+              <dt>원자가 된 때</dt><dd>약 38만 년 뒤</dd>
+              <dt>그 뒤</dt><dd>빛이 멀리 나아가요</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 원자의 탄생 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="cmb" data-title="우주 배경 복사 퀴즈" data-sfx="cmb" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb cmb"></div>
+            <div class="order">STEP 3 · 약 38만 년</div>
+            <h3>우주 배경 복사</h3>
+            <p>원자가 생기며 처음으로 우주를 가로지른 빛이 지금까지 남아 있어요. 우주 어디서나 오는 '빅뱅의 메아리'예요.</p>
+            <dl>
+              <dt>발견</dt><dd>1965년, 우연히</dd>
+              <dt>온도</dt><dd>약 -270 ℃</dd>
+              <dt>의미</dt><dd>빅뱅의 가장 강한 증거</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 우주 배경 복사 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="firststars" data-title="첫 별과 은하 퀴즈" data-sfx="firststars" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb firststars"></div>
+            <div class="order">STEP 4 · 약 1~2억 년</div>
+            <h3>첫 별과 은하</h3>
+            <p>캄캄하던 우주에서 수소 가스가 뭉쳐 첫 별들이 빛나기 시작했어요. 별이 모여 첫 은하가 되었어요.</p>
+            <dl>
+              <dt>첫 별</dt><dd>아주 크고 푸른 별</dd>
+              <dt>재료</dt><dd>수소와 헬륨뿐</dd>
+              <dt>찾는 도구</dt><dd>제임스 웹 망원경</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 첫 별과 은하 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2열: 증거와 미래 4개 -->
+      <section class="tab-panel" id="evidence" role="tabpanel" aria-labelledby="tab-evidence">
+        <h2 class="section-title">증거와 미래</h2>
+        <p class="group-desc">빅뱅을 어떻게 알았을까요? 그리고 우주는 앞으로 어떻게 될까요?</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="expansion" data-title="팽창하는 우주 퀴즈" data-sfx="expansion" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb expansion"></div>
+            <div class="order">EVIDENCE</div>
+            <h3>팽창하는 우주</h3>
+            <p>먼 은하일수록 더 빠르게 우리에게서 멀어지고 있어요. 우주가 풍선처럼 부풀고 있다는 뜻이에요.</p>
+            <dl>
+              <dt>발견</dt><dd>1929년, 허블</dd>
+              <dt>단서</dt><dd>은하 빛이 붉게 늘어나요</dd>
+              <dt>비유</dt><dd>부푸는 풍선 위의 점</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 팽창하는 우주 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="darkmatter" data-title="암흑 물질 퀴즈" data-sfx="darkmatter" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb darkmatter"></div>
+            <div class="order">MYSTERY 1</div>
+            <h3>암흑 물질</h3>
+            <p>빛을 내지도 반사하지도 않아 보이지 않지만, 중력으로 은하를 붙잡고 있는 정체 모를 물질이에요.</p>
+            <dl>
+              <dt>비율</dt><dd>우주의 약 27%</dd>
+              <dt>특징</dt><dd>보이지 않고 중력만 있어요</dd>
+              <dt>상태</dt><dd>정체를 찾는 중</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 암흑 물질 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="darkenergy" data-title="암흑 에너지 퀴즈" data-sfx="darkenergy" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb darkenergy"></div>
+            <div class="order">MYSTERY 2</div>
+            <h3>암흑 에너지</h3>
+            <p>우주의 팽창을 점점 더 빠르게 만드는 수수께끼의 에너지예요. 우주에서 가장 큰 비율을 차지해요.</p>
+            <dl>
+              <dt>비율</dt><dd>우주의 약 68%</dd>
+              <dt>하는 일</dt><dd>팽창을 빠르게 해요</dd>
+              <dt>발견</dt><dd>1998년</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 암흑 에너지 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="future" data-title="우주의 미래 퀴즈" data-sfx="future" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb future"></div>
+            <div class="order">FUTURE</div>
+            <h3>우주의 미래</h3>
+            <p>지금처럼 계속 팽창하면, 아주 먼 미래에는 별이 모두 꺼지고 차갑고 어두운 우주가 될 거라고 생각해요.</p>
+            <dl>
+              <dt>유력한 미래</dt><dd>빅 프리즈 (차갑게 식음)</dd>
+              <dt>다른 생각</dt><dd>빅 립, 빅 크런치</dd>
+              <dt>때</dt><dd>수조 년보다 훨씬 뒤</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 우주의 미래 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">우주 달력</h2>
+        <p class="group-desc">우주의 138억 년을 1년 달력에 담으면 어떻게 될까요?</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🎆 1월 1일 · 빅뱅</h4>
+            <p>새해 첫날 0시에 우주가 시작돼요. 첫 별은 1월 중순쯤 빛나기 시작해요.</p>
+          </div>
+          <div class="family-item">
+            <h4>☀️ 9월 초 · 태양계</h4>
+            <p>약 46억 년 전 태양과 지구가 태어나요. 1년의 3분의 2가 지나서예요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🧑 12월 31일 밤 · 인류</h4>
+            <p>공룡은 12월 30일에 사라지고, 사람은 마지막 날 밤 11시 50분이 넘어서야 나타나요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 가운데 팝업: 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">빅뱅 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 김요완 과학 탐구실 · 우주의 나이 약 138억 년 (우주 배경 복사 관측으로 구한 값)</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

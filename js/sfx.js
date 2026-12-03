@@ -1,5 +1,5 @@
 // =========================================
-// 우주과학 탐험 — 효과음(SFX)
+// 김요완 과학 탐구실 — 효과음(SFX)
 // 소리 파일 없이 브라우저가 직접 소리를 만들어요 (Web Audio API).
 // 사용법: 누를 요소에 data-sfx="이름"을 붙이면 눌렀을 때 그 소리가 나요.
 //         예) <div class="planet-card" data-sfx="mercury">
@@ -368,6 +368,150 @@ Object.assign(SFX, {
     noise(ac, out, { start: t, length: 0.9, peak: 0.3, attack: 0.15, filter: "lowpass", from: 200, to: 1500, q: 0.7 });
     [523.3, 659.3, 784, 1046.5].forEach((f, i) =>                                                // C5 E5 G5 C6
       tone(ac, out, { type: "sine", freq: f, start: t + 0.3 + 0.07 * i, length: 0.7, peak: 0.1, attack: 0.05 }));
+  }
+});
+
+// ---------- 빅뱅 페이지 효과음 ----------
+Object.assign(SFX, {
+  // 빅뱅: 우주의 시작 → 고요 속 '쿵!' 하고 터진 뒤 밝은 화음이 퍼져요
+  bigbang() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.6);
+    noise(ac, out, { start: t, length: 1.1, peak: 0.55, attack: 0.01, filter: "lowpass", from: 6000, to: 120, q: 0.6 });
+    tone(ac, out, { type: "sine", freq: 80, freqEnd: 30, start: t, length: 1.0, peak: 0.4, attack: 0.01 });
+    [523.3, 784, 1046.5, 1568].forEach((f, i) =>                                                 // C5 G5 C6 G6
+      tone(ac, out, { type: "sine", freq: f, start: t + 0.15 + 0.05 * i, length: 0.9, peak: 0.07, attack: 0.1 }));
+  },
+
+  // 급팽창: 순식간에 부풀어요 → 음이 아래에서 위로 '휘익' 치솟아요
+  inflation() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "triangle", freq: 120, freqEnd: 2400, start: t, length: 0.45, peak: 0.14, attack: 0.02 });
+    noise(ac, out, { start: t, length: 0.6, peak: 0.25, attack: 0.05, from: 200, to: 5000, q: 1.5 });
+    tone(ac, out, { type: "sine", freq: 2400, start: t + 0.42, length: 0.5, peak: 0.06 });
+  },
+
+  // 원자의 탄생: 작은 알갱이가 짝을 지어요 → '톡' '톡' 붙는 소리 + 맑은 음
+  atoms() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [0, 0.15, 0.3].forEach((d, i) =>
+      tone(ac, out, { type: "sine", freq: 880 + 220 * i, start: t + d, length: 0.12, peak: 0.14 }));
+    tone(ac, out, { type: "triangle", freq: 1318.5, start: t + 0.45, length: 0.6, peak: 0.1 });
+  },
+
+  // 우주 배경 복사: 빅뱅의 메아리 → '쏴아' 잡음 속에서 희미하게 울리는 메아리
+  cmb() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    noise(ac, out, { start: t, length: 1.1, peak: 0.18, attack: 0.2, filter: "bandpass", from: 1800, to: 1800, q: 0.4 });
+    [0, 0.25, 0.5].forEach((d, i) =>
+      tone(ac, out, { type: "sine", freq: 440, start: t + d, length: 0.4, peak: 0.12 - 0.035 * i }));
+  },
+
+  // 첫 별과 은하: 어둠 속에 하나둘 켜지는 별 → 띄엄띄엄 켜지는 반짝임
+  firststars() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [[1760, 0], [2349, 0.22], [1976, 0.4], [2637, 0.55]].forEach(([f, d]) =>
+      tone(ac, out, { type: "triangle", freq: f, start: t + d, length: 0.45, peak: 0.1 }));
+    tone(ac, out, { type: "sine", freq: 220, start: t, length: 1.0, peak: 0.06, attack: 0.4 });
+  },
+
+  // 팽창하는 우주: 서로 멀어지는 은하 → 두 음이 위아래로 벌어져요
+  expansion() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "sine", freq: 440, freqEnd: 880, start: t, length: 0.9, peak: 0.12, attack: 0.05 });
+    tone(ac, out, { type: "sine", freq: 440, freqEnd: 220, start: t, length: 0.9, peak: 0.12, attack: 0.05 });
+  },
+
+  // 암흑 물질: 보이지 않는 무게 → 아주 낮게 웅웅 깔리는 소리
+  darkmatter() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.6);
+    wobbleTone(ac, out, { freq: 55, start: t, length: 1.1, peak: 0.35, attack: 0.3, rate: 2, depth: 3 });
+    noise(ac, out, { start: t, length: 1.0, peak: 0.12, attack: 0.4, filter: "lowpass", from: 250, to: 150, q: 0.7 });
+  },
+
+  // 암흑 에너지: 밀어내는 힘 → 점점 빨라지며 바깥으로 퍼지는 '우웅'
+  darkenergy() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    wobbleTone(ac, out, { type: "triangle", freq: 110, start: t, length: 1.0, peak: 0.14, attack: 0.2, rate: 10, depth: 6 });
+    noise(ac, out, { start: t, length: 1.0, peak: 0.2, attack: 0.5, from: 300, to: 3000, q: 2 });
+  },
+
+  // 우주의 미래: 별이 하나둘 꺼져요 → 점점 느리고 낮게 사라지는 음
+  future() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [[659.3, 0], [523.3, 0.25], [392, 0.55], [261.6, 0.9]].forEach(([f, d], i) =>                // E5 C5 G4 C4
+      tone(ac, out, { type: "sine", freq: f, start: t + d, length: 0.5, peak: 0.13 - 0.025 * i }));
+  }
+});
+
+// ---------- 천체 관측 페이지 효과음 ----------
+Object.assign(SFX, {
+  // 망원경: 초점을 맞춰요 → '끼릭' 돌리는 소리 + 별빛이 또렷해지는 반짝임
+  telescope() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [0, 0.06, 0.12].forEach(d =>
+      noise(ac, out, { start: t + d, length: 0.04, peak: 0.25, attack: 0.005, filter: "highpass", from: 3000, to: 3000, q: 1 }));
+    tone(ac, out, { type: "sine", freq: 1400, freqEnd: 1760, start: t + 0.2, length: 0.4, peak: 0.1 });
+    tone(ac, out, { type: "triangle", freq: 2637, start: t + 0.45, length: 0.6, peak: 0.1 });
+  },
+
+  // 맨눈 관측: 고요한 밤하늘 → 풀벌레처럼 잔잔한 소리 + 반짝 하나
+  nakedeye() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.45);
+    wobbleTone(ac, out, { freq: 4200, start: t, length: 0.8, peak: 0.03, attack: 0.1, rate: 30, depth: 200 });
+    tone(ac, out, { type: "triangle", freq: 1568, start: t + 0.3, length: 0.6, peak: 0.12 });
+  },
+
+  // 쌍안경: 두 눈으로 → 똑같은 음 두 개가 '띵띵'
+  binoculars() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "triangle", freq: 1046.5, start: t, length: 0.35, peak: 0.13 });
+    tone(ac, out, { type: "triangle", freq: 1046.5, start: t + 0.14, length: 0.5, peak: 0.13 });
+    tone(ac, out, { type: "sine", freq: 523.3, start: t, length: 0.7, peak: 0.06, attack: 0.1 });
+  },
+
+  // 굴절 망원경: 렌즈로 빛을 꺾어요 → 음이 꺾이며 내려갔다 올라가요
+  refractor() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "sine", freq: 1200, freqEnd: 700, start: t, length: 0.3, peak: 0.12 });
+    tone(ac, out, { type: "sine", freq: 700, freqEnd: 1400, start: t + 0.28, length: 0.45, peak: 0.12 });
+  },
+
+  // 반사 망원경: 거울로 빛을 튕겨요 → '팅' 하고 되돌아오는 메아리
+  reflector() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [0, 0.18, 0.36].forEach((d, i) =>
+      tone(ac, out, { type: "triangle", freq: 1760, start: t + d, length: 0.3, peak: 0.14 - 0.04 * i }));
+  },
+
+  // 북두칠성과 북극성: 별을 이어 길을 찾아요 → 7개 음을 지나 높은 '띵'
+  polaris() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.45);
+    [523.3, 587.3, 659.3, 784, 880, 987.8, 1046.5].forEach((f, i) =>                              // 북두칠성 7음
+      tone(ac, out, { type: "triangle", freq: f, start: t + 0.05 * i, length: 0.2, peak: 0.07 }));
+    tone(ac, out, { type: "sine", freq: 2093, start: t + 0.45, length: 0.6, peak: 0.12 });         // 북극성
+  },
+
+  // 달의 모양 변화: 차오르고 기울어요 → 음이 커졌다 작아지는 부드러운 소리
+  moonphase() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "sine", freq: 392, start: t, length: 1.0, peak: 0.16, attack: 0.5 });
+    tone(ac, out, { type: "sine", freq: 587.3, start: t + 0.1, length: 0.9, peak: 0.08, attack: 0.45 });
+  },
+
+  // 행성 찾기: 별 사이를 옮겨 다녀요 → 통통 건너뛰는 소리
+  planetwatch() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [659.3, 880, 740, 987.8].forEach((f, i) =>
+      tone(ac, out, { type: "sine", freq: f, start: t + 0.12 * i, length: 0.2, peak: 0.13 }));
+  },
+
+  // 유성우: 별똥별이 '쉬익' → 위에서 아래로 빠르게 긋는 소리 여러 번
+  meteor() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [0, 0.25, 0.42].forEach((d, i) => {
+      noise(ac, out, { start: t + d, length: 0.35, peak: 0.25, attack: 0.02, filter: "bandpass", from: 6000 - 800 * i, to: 800, q: 2 });
+      tone(ac, out, { type: "sine", freq: 2400 - 300 * i, freqEnd: 900, start: t + d, length: 0.3, peak: 0.05 });
+    });
   }
 });
 

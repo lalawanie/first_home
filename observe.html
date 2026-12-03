@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>천체 관측 | 김요완 과학 탐구실</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/observe.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>김요완 과학 탐구실</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="explore.html">우주 탐사</a>
+      <a href="bigbang.html">빅뱅</a>
+      <a href="observe.html" class="active">천체 관측</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>STARGAZING</small>
+    <h1>천체 관측</h1>
+    <p>맨눈과 쌍안경, 망원경으로 밤하늘의 별자리와 달, 행성을 찾아봐요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <!-- 소개 블록 (한 줄 전체) -->
+      <div class="intro-block scope-intro clickable" data-modal="quiz-modal" data-quiz="observe" data-title="천체 관측 퀴즈" data-sfx="telescope" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="scope-visual"><span>🔭</span></div>
+        <div>
+          <h3>🔭 천체 관측이란?</h3>
+          <p>별, 달, 행성 같은 하늘의 천체를 눈이나 도구로 살펴보는 일이에요. 맑고 어두운 밤에 하늘을 올려다보는 것부터가 관측의 시작이에요. 400여 년 전 갈릴레이가 망원경을 하늘로 돌리면서 천문학이 크게 발전했어요.</p>
+          <span class="quiz-hint">🧩 눌러서 천체 관측 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="천체 관측 알아보기">
+        <button role="tab" id="tab-tools" aria-controls="tools" aria-selected="true" class="active" data-target="tools">
+          <span class="tab-dot tools"></span>관측 도구
+        </button>
+        <button role="tab" id="tab-sky" aria-controls="sky" aria-selected="false" data-target="sky">
+          <span class="tab-dot sky"></span>밤하늘 찾기
+        </button>
+      </nav>
+
+      <!-- 2열: 관측 도구 4개 -->
+      <section class="tab-panel" id="tools" role="tabpanel" aria-labelledby="tab-tools">
+        <h2 class="section-title">관측 도구</h2>
+        <p class="group-desc">맨눈부터 커다란 망원경까지, 관측 도구마다 잘 보이는 것이 달라요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="nakedeye" data-title="맨눈 관측 퀴즈" data-sfx="nakedeye" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb nakedeye"></div>
+            <div class="order">TOOL 1</div>
+            <h3>맨눈 관측</h3>
+            <p>아무 도구 없이 눈으로 보는 관측이에요. 별자리, 달, 밝은 행성, 은하수까지 볼 수 있어요.</p>
+            <dl>
+              <dt>잘 보이는 것</dt><dd>별자리, 달, 은하수</dd>
+              <dt>별 개수</dt><dd>어두운 곳에서 수천 개</dd>
+              <dt>준비</dt><dd>눈을 어둠에 익히기</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 맨눈 관측 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="binoculars" data-title="쌍안경 퀴즈" data-sfx="binoculars" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb binoculars"></div>
+            <div class="order">TOOL 2</div>
+            <h3>쌍안경</h3>
+            <p>두 눈으로 보는 작은 망원경이에요. 넓은 하늘을 밝게 보여 줘서 달 표면과 별 무리를 보기 좋아요.</p>
+            <dl>
+              <dt>장점</dt><dd>가볍고 넓게 보여요</dd>
+              <dt>읽는 법</dt><dd>7×50 = 7배, 렌즈 50 mm</dd>
+              <dt>추천</dt><dd>달 표면, 성단</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 쌍안경 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="refractor" data-title="굴절 망원경 퀴즈" data-sfx="refractor" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb refractor"></div>
+            <div class="order">TOOL 3</div>
+            <h3>굴절 망원경</h3>
+            <p>볼록 렌즈로 빛을 꺾어 모으는 망원경이에요. 갈릴레이가 이런 망원경으로 목성의 위성 4개를 발견했어요.</p>
+            <dl>
+              <dt>빛 모으기</dt><dd>렌즈</dd>
+              <dt>장점</dt><dd>상이 또렷하고 관리가 쉬워요</dd>
+              <dt>역사</dt><dd>1609년 갈릴레이</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 굴절 망원경 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="reflector" data-title="반사 망원경 퀴즈" data-sfx="reflector" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb reflector"></div>
+            <div class="order">TOOL 4</div>
+            <h3>반사 망원경</h3>
+            <p>오목 거울로 빛을 반사해 모으는 망원경이에요. 거울은 크게 만들기 쉬워서 큰 천문대 망원경은 대부분 반사 망원경이에요.</p>
+            <dl>
+              <dt>빛 모으기</dt><dd>오목 거울</dd>
+              <dt>장점</dt><dd>크게 만들어 어두운 천체까지</dd>
+              <dt>역사</dt><dd>1668년 뉴턴</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 반사 망원경 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2열: 밤하늘 찾기 4개 -->
+      <section class="tab-panel" id="sky" role="tabpanel" aria-labelledby="tab-sky">
+        <h2 class="section-title">밤하늘 찾기</h2>
+        <p class="group-desc">오늘 밤 바로 찾아볼 수 있는 하늘의 볼거리예요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="polaris" data-title="북두칠성과 북극성 퀴즈" data-sfx="polaris" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb polaris"></div>
+            <div class="order">NORTH</div>
+            <h3>북두칠성과 북극성</h3>
+            <p>국자 모양 북두칠성의 끝 두 별을 이어 5배쯤 늘리면 북극성이 있어요. 북극성은 거의 움직이지 않아 북쪽을 알려 줘요.</p>
+            <dl>
+              <dt>북두칠성</dt><dd>큰곰자리의 일부</dd>
+              <dt>북극성</dt><dd>작은곰자리 꼬리 끝</dd>
+              <dt>쓰임</dt><dd>북쪽 찾기</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 북두칠성과 북극성 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="moonphase" data-title="달의 모양 변화 퀴즈" data-sfx="moonphase" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb moonphase"></div>
+            <div class="order">MOON</div>
+            <h3>달의 모양 변화</h3>
+            <p>달은 햇빛을 받는 쪽만 밝게 보여요. 달이 지구를 돌면서 보이는 부분이 달라져 초승달, 반달, 보름달로 바뀌어요.</p>
+            <dl>
+              <dt>한 바퀴</dt><dd>약 29.5일</dd>
+              <dt>순서</dt><dd>초승달 → 상현달 → 보름달 → 하현달</dd>
+              <dt>관측 팁</dt><dd>반달일 때 크레이터가 잘 보여요</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 달의 모양 변화 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="planetwatch" data-title="행성 찾기 퀴즈" data-sfx="planetwatch" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb planetwatch"></div>
+            <div class="order">PLANETS</div>
+            <h3>행성 찾기</h3>
+            <p>행성은 별처럼 보이지만 반짝임이 적고, 별자리 사이를 조금씩 옮겨 다녀요. 금성은 달 다음으로 밝아요.</p>
+            <dl>
+              <dt>맨눈 행성</dt><dd>수성, 금성, 화성, 목성, 토성</dd>
+              <dt>금성 별명</dt><dd>샛별, 개밥바라기</dd>
+              <dt>구별법</dt><dd>반짝이지 않아요</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 행성 찾기 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="meteor" data-title="유성우 퀴즈" data-sfx="meteor" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb meteor"></div>
+            <div class="order">METEOR</div>
+            <h3>유성우</h3>
+            <p>우주 먼지가 대기에 뛰어들어 타면서 빛나는 것이 유성(별똥별)이에요. 혜성이 남긴 먼지 길을 지구가 지날 때 유성우가 쏟아져요.</p>
+            <dl>
+              <dt>정체</dt><dd>타오르는 우주 먼지</dd>
+              <dt>8월</dt><dd>페르세우스자리 유성우</dd>
+              <dt>12월</dt><dd>쌍둥이자리 유성우</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 유성우 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">관측 꿀팁</h2>
+        <p class="group-desc">처음 별을 보러 갈 때 알아 두면 좋은 세 가지예요.</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🌑 어두운 곳, 맑은 날</h4>
+            <p>도시 불빛에서 멀어질수록 별이 많이 보여요. 달이 밝은 보름 무렵보다 그믐 무렵이 좋아요.</p>
+          </div>
+          <div class="family-item">
+            <h4>👀 눈을 어둠에 익히기</h4>
+            <p>어둠에 눈이 익으려면 15~20분쯤 걸려요. 손전등은 눈부심이 적은 빨간 불빛을 써요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🗺️ 별자리판과 앱</h4>
+            <p>날짜와 시간을 맞추면 지금 하늘에 뜬 별자리를 알려 줘요. 밝은 별부터 하나씩 찾아봐요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 가운데 팝업: 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">천체 관측 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 김요완 과학 탐구실 · ⚠️ 망원경이나 쌍안경으로 절대 태양을 보지 마세요</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

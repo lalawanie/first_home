@@ -1,5 +1,5 @@
 // =========================================
-// 우주과학 탐험 — 전환 네비게이션 바 (탭, 공통 기능)
+// 김요완 과학 탐구실 — 전환 네비게이션 바 (탭, 공통 기능)
 // 탭 버튼을 누르면 data-target과 id가 같은 묶음(.tab-panel)만 보여요.
 //   <nav class="tab-bar"><button role="tab" data-target="terrestrial">…</button></nav>
 //   <section class="tab-panel" id="terrestrial" role="tabpanel">…</section>
