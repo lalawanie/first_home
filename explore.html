@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주 탐사 | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explore.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>우주과학 탐험</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="explore.html" class="active">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>SPACE EXPLORATION</small>
+    <h1>우주 탐사</h1>
+    <p>첫 인공위성부터 달 착륙, 화성 로버와 우주 망원경까지. 인류가 우주로 나아간 발자취를 따라가요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <!-- 소개 블록 (한 줄 전체) -->
+      <div class="intro-block rocket-intro clickable" data-modal="quiz-modal" data-quiz="explore" data-title="우주 탐사 퀴즈" data-sfx="rocket" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="rocket-visual"><span>🚀</span></div>
+        <div>
+          <h3>🚀 우주 탐사란?</h3>
+          <p>로켓, 인공위성, 탐사선, 우주 망원경으로 우주를 직접 찾아가 살펴보는 일이에요. 지구의 중력을 이기려면 1초에 약 8 km나 되는 엄청난 속도가 필요해요. 그래서 우주 탐사는 과학과 기술이 함께 이룬 도전이에요.</p>
+          <span class="quiz-hint">🧩 눌러서 우주 탐사 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="우주 탐사 알아보기">
+        <button role="tab" id="tab-history" aria-controls="history" aria-selected="true" class="active" data-target="history">
+          <span class="tab-dot history"></span>탐사의 역사
+        </button>
+        <button role="tab" id="tab-today" aria-controls="today" aria-selected="false" data-target="today">
+          <span class="tab-dot today"></span>오늘의 탐사
+        </button>
+      </nav>
+
+      <!-- 2열: 탐사의 역사 4개 -->
+      <section class="tab-panel" id="history" role="tabpanel" aria-labelledby="tab-history">
+        <h2 class="section-title">탐사의 역사</h2>
+        <p class="group-desc">우주 탐사의 길을 연 네 가지 큰 발걸음이에요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="sputnik" data-title="스푸트니크 1호 퀴즈" data-sfx="sputnik" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb sputnik"></div>
+            <div class="order">1957</div>
+            <h3>스푸트니크 1호</h3>
+            <p>옛 소련이 쏘아 올린 세계 최초의 인공위성이에요. '삐- 삐-' 신호를 보내며 지구를 돌아 우주 시대를 열었어요.</p>
+            <dl>
+              <dt>나라</dt><dd>옛 소련</dd>
+              <dt>크기</dt><dd>지름 약 58 cm 공 모양</dd>
+              <dt>의미</dt><dd>최초의 인공위성</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 스푸트니크 1호 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="apollo" data-title="아폴로 11호 퀴즈" data-sfx="apollo" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb apollo"></div>
+            <div class="order">1969</div>
+            <h3>아폴로 11호</h3>
+            <p>사람이 처음으로 달에 발을 디딘 미국의 우주선이에요. 닐 암스트롱이 달 위를 걸은 첫 사람이 되었어요.</p>
+            <dl>
+              <dt>나라</dt><dd>미국 (NASA)</dd>
+              <dt>우주인</dt><dd>암스트롱, 올드린, 콜린스</dd>
+              <dt>의미</dt><dd>첫 달 착륙</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 아폴로 11호 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="voyager" data-title="보이저호 퀴즈" data-sfx="voyager" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb voyager"></div>
+            <div class="order">1977</div>
+            <h3>보이저호</h3>
+            <p>목성·토성 같은 바깥 행성을 지나 태양계 밖까지 날아간 쌍둥이 탐사선이에요. 지구의 소리를 담은 황금 음반을 싣고 있어요.</p>
+            <dl>
+              <dt>나라</dt><dd>미국 (NASA)</dd>
+              <dt>기록</dt><dd>사람이 만든 가장 먼 물체</dd>
+              <dt>선물</dt><dd>황금 음반</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 보이저호 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="iss" data-title="국제우주정거장 퀴즈" data-sfx="iss" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb iss"></div>
+            <div class="order">1998~</div>
+            <h3>국제우주정거장 (ISS)</h3>
+            <p>여러 나라가 함께 만든, 우주에 떠 있는 연구소예요. 우주인들이 머물며 무중력 실험을 해요.</p>
+            <dl>
+              <dt>높이</dt><dd>지상 약 400 km</dd>
+              <dt>속도</dt><dd>약 90분에 지구 한 바퀴</dd>
+              <dt>참여</dt><dd>미국, 러시아, 유럽, 일본, 캐나다</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 국제우주정거장 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2열: 오늘의 탐사 4개 -->
+      <section class="tab-panel" id="today" role="tabpanel" aria-labelledby="tab-today">
+        <h2 class="section-title">오늘의 탐사</h2>
+        <p class="group-desc">지금도 우주 곳곳에서 활약하고 있는 탐사 이야기예요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="rover" data-title="화성 탐사 로버 퀴즈" data-sfx="rover" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb rover"></div>
+            <div class="order">MARS</div>
+            <h3>화성 탐사 로버</h3>
+            <p>화성 땅 위를 바퀴로 달리며 돌과 흙을 조사하는 로봇이에요. 퍼서비어런스는 옛날 화성에 생명이 살았던 흔적을 찾고 있어요.</p>
+            <dl>
+              <dt>대표</dt><dd>퍼서비어런스 (2021 착륙)</dd>
+              <dt>짝꿍</dt><dd>작은 헬리콥터 인저뉴어티</dd>
+              <dt>목표</dt><dd>옛 생명의 흔적 찾기</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 화성 탐사 로버 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="jwst" data-title="제임스 웹 우주 망원경 퀴즈" data-sfx="jwst" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb jwst"></div>
+            <div class="order">TELESCOPE</div>
+            <h3>제임스 웹 우주 망원경</h3>
+            <p>금으로 덮인 커다란 거울로 적외선을 모아 아주 먼 옛날 우주의 모습을 찍는 망원경이에요.</p>
+            <dl>
+              <dt>발사</dt><dd>2021년 12월</dd>
+              <dt>거울</dt><dd>지름 6.5 m (18조각)</dd>
+              <dt>위치</dt><dd>지구에서 약 150만 km</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 제임스 웹 우주 망원경 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="danuri" data-title="다누리 퀴즈" data-sfx="danuri" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb danuri"></div>
+            <div class="order">KOREA</div>
+            <h3>다누리</h3>
+            <p>우리나라 최초의 달 궤도선이에요. 달 주위를 돌며 달 표면을 찍고, 앞으로 착륙할 곳을 살펴봐요.</p>
+            <dl>
+              <dt>발사</dt><dd>2022년 8월</dd>
+              <dt>하는 일</dt><dd>달 궤도를 돌며 관측</dd>
+              <dt>이름 뜻</dt><dd>달을 다 누리고 오라</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 다누리 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="artemis" data-title="아르테미스 계획 퀴즈" data-sfx="artemis" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb artemis"></div>
+            <div class="order">MOON</div>
+            <h3>아르테미스 계획</h3>
+            <p>사람을 다시 달에 보내는 계획이에요. 이번에는 잠깐 다녀오는 게 아니라 달에 오래 머물 기지를 만드는 것이 목표예요.</p>
+            <dl>
+              <dt>주도</dt><dd>미국 (NASA)과 여러 나라</dd>
+              <dt>1호</dt><dd>2022년, 사람 없이 시험 비행</dd>
+              <dt>목표</dt><dd>달 남극 착륙, 기지 건설</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 아르테미스 계획 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">우주로 가는 방법</h2>
+        <p class="group-desc">우주에 가고, 머물고, 살아가려면 무엇이 필요할까요?</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🔥 로켓</h4>
+            <p>연료를 태워 뜨거운 가스를 아래로 세게 뿜으면, 그 반대 방향으로 로켓이 솟아올라요. (작용과 반작용)</p>
+          </div>
+          <div class="family-item">
+            <h4>🛰️ 인공위성</h4>
+            <p>아주 빠르게 옆으로 날아가면 떨어지면서도 땅에 닿지 않고 지구를 계속 돌아요. 날씨, 위치(GPS), 통신에 쓰여요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🇰🇷 누리호</h4>
+            <p>2022년, 우리 기술로 만든 로켓 누리호가 위성을 궤도에 올리는 데 성공했어요. 우리나라도 스스로 우주에 갈 수 있게 되었어요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 가운데 팝업: 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">우주 탐사 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 우주과학 탐험 · 우주는 지상 약 100 km(카르만 선)부터라고 정해 두었어요</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

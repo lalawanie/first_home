@@ -1,0 +1,90 @@
+/* =========================================
+   우주 탐사 페이지(explore.html) 전용 스타일
+   공통 스타일(style.css) 다음에 연결해요.
+   탭·카드·2열/1열 같은 공통 부품은 style.css에 있어요.
+   ========================================= */
+
+/* ---------- 로켓 (소개 블록 그림) ---------- */
+.rocket-visual {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 70%, rgba(255, 170, 80, 0.35), rgba(159, 180, 255, 0.12) 50%, transparent 70%);
+  border: 1px solid rgba(159, 180, 255, 0.18);
+  overflow: hidden;
+}
+.rocket-visual span {
+  font-size: 3.2rem;
+  line-height: 1;
+  transform: rotate(-45deg);      /* 이모지 로켓을 위로 세워요 */
+  filter: drop-shadow(0 6px 10px rgba(255, 150, 60, 0.6));
+  animation: rocketHover 2.4s ease-in-out infinite;
+}
+@keyframes rocketHover {
+  50% { translate: 0 -5px; }
+}
+/* 로켓 블록은 마우스를 올리면 주황빛 */
+.rocket-intro.clickable:hover,
+.rocket-intro.clickable:focus-visible {
+  border-color: #ffb35c;
+  box-shadow: 0 8px 30px rgba(255, 179, 92, 0.14);
+}
+
+/* ---------- 탭 앞의 작은 점 ---------- */
+.tab-dot.history { background: radial-gradient(circle, #fff 15%, #ffd27a 45%, #c98a2e 75%); box-shadow: 0 0 6px rgba(255, 200, 110, 0.7); }
+.tab-dot.today   { background: radial-gradient(circle, #fff 15%, #8fe0ff 45%, var(--accent) 75%); box-shadow: 0 0 6px rgba(143, 224, 255, 0.7); }
+
+/* ---------- 카드 그림: 은은한 빛 + 가운데 그림 글자 ---------- */
+.orb.sputnik, .orb.apollo, .orb.voyager, .orb.iss,
+.orb.rover, .orb.jwst, .orb.danuri, .orb.artemis {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.orb.sputnik::after, .orb.apollo::after, .orb.voyager::after, .orb.iss::after,
+.orb.rover::after, .orb.jwst::after, .orb.danuri::after, .orb.artemis::after {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+/* 스푸트니크: 은빛 공 + 안테나 */
+.orb.sputnik  { background: radial-gradient(circle, rgba(220, 225, 240, 0.35), rgba(120, 130, 160, 0.12) 60%, transparent 72%); }
+.orb.sputnik::after  { content: "📡"; }
+/* 아폴로 11호: 달빛 */
+.orb.apollo   { background: radial-gradient(circle at 40% 40%, #f2f2f2, #b9b9c0 45%, #6e6e78 80%); }
+.orb.apollo::after   { content: "👣"; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
+/* 보이저호: 머나먼 우주로 */
+.orb.voyager  { background: radial-gradient(circle, rgba(159, 180, 255, 0.3), rgba(60, 70, 140, 0.15) 60%, transparent 72%); }
+.orb.voyager::after  { content: "💿"; }
+/* 국제우주정거장: 지구 위 */
+.orb.iss      { background: radial-gradient(circle at 50% 120%, #4f8ed8 0 45%, #1d3a6e 60%, rgba(10, 20, 40, 0.6) 75%); }
+.orb.iss::after      { content: "🛰️"; }
+/* 화성 탐사 로버: 붉은 땅 */
+.orb.rover    { background: radial-gradient(circle at 40% 40%, #ff9a6a, #c1440e 55%, #6b2208); }
+.orb.rover::after    { content: "🤖"; }
+/* 제임스 웹: 금빛 육각 거울 */
+.orb.jwst     { background: radial-gradient(circle, #fff1c2 0 15%, #f2c14e 40%, #a8781a 70%, transparent 74%); box-shadow: 0 0 18px rgba(242, 193, 78, 0.35); }
+.orb.jwst::after     { content: "🔭"; }
+/* 다누리: 달과 궤도 */
+.orb.danuri   { background: radial-gradient(circle, #e6e6ea 0 30%, #9a9aa4 42%, transparent 46%), radial-gradient(circle, transparent 60%, rgba(159, 180, 255, 0.6) 62%, transparent 66%); }
+.orb.danuri::after   { content: "🌙"; font-size: 1.2rem; translate: 14px -14px; }
+/* 아르테미스: 다시 달로 */
+.orb.artemis  { background: radial-gradient(circle at 50% 110%, #d8d8de 0 40%, #8a8a94 55%, transparent 60%), radial-gradient(circle, rgba(201, 167, 255, 0.25), transparent 70%); }
+.orb.artemis::after  { content: "🚀"; transform: rotate(-45deg); }
+
+/* ---------- 로켓: 발사 연출 ---------- */
+.sfx-pulse .rocket-visual span { animation: sfxLaunch 1s ease-in; }
+.sfx-pulse .rocket-visual { animation: sfxLaunchGlow 1s ease-out; }
+@keyframes sfxLaunch {
+  0%   { translate: 0 0; }
+  15%  { translate: -2px 2px; }
+  25%  { translate: 2px 0; }
+  70%  { translate: 0 -90px; opacity: 1; }
+  71%  { translate: 0 90px; opacity: 0; }
+  100% { translate: 0 0; opacity: 1; }
+}
+@keyframes sfxLaunchGlow {
+  30% { box-shadow: 0 0 50px rgba(255, 170, 80, 0.7), inset 0 -30px 40px rgba(255, 140, 60, 0.5); }
+}

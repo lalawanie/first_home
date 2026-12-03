@@ -295,6 +295,82 @@ Object.assign(SFX, {
   }
 });
 
+// ---------- 우주 탐사 페이지 효과음 ----------
+Object.assign(SFX, {
+  // 로켓: 발사! → 낮게 '부르릉' 점화한 뒤 '슈우웅' 솟아올라요
+  rocket() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.6);
+    noise(ac, out, { start: t, length: 1.2, peak: 0.5, attack: 0.25, filter: "lowpass", from: 150, to: 1800, q: 0.7 });
+    tone(ac, out, { type: "sine", freq: 55, freqEnd: 110, start: t, length: 1.1, peak: 0.3, attack: 0.2 });
+    tone(ac, out, { type: "triangle", freq: 300, freqEnd: 1200, start: t + 0.4, length: 0.7, peak: 0.07, attack: 0.2 });
+  },
+
+  // 스푸트니크 1호: 최초의 인공위성 신호 → '삐- 삐-' 라디오 신호음
+  sputnik() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.45);
+    [0, 0.3, 0.6].forEach(d =>
+      tone(ac, out, { type: "sine", freq: 1000, start: t + d, length: 0.16, peak: 0.16 }));
+    noise(ac, out, { start: t, length: 0.9, peak: 0.04, attack: 0.05, filter: "highpass", from: 3000, to: 3000, q: 0.5 });
+  },
+
+  // 아폴로 11호: 달 착륙 → 무선 '치직' + 웅장하게 올라가는 팡파르
+  apollo() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    noise(ac, out, { start: t, length: 0.15, peak: 0.15, attack: 0.01, from: 2500, to: 2500, q: 1 });
+    [392, 523.3, 659.3, 784].forEach((f, i) =>                                                   // G4 C5 E5 G5
+      tone(ac, out, { type: "triangle", freq: f, start: t + 0.12 + 0.12 * i, length: i === 3 ? 0.7 : 0.25, peak: 0.13 }));
+  },
+
+  // 보이저호: 머나먼 우주로 → 멀어지며 작아지는 신비로운 신호
+  voyager() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [880, 1108.7, 1318.5].forEach((f, i) =>                                                      // A5 C#6 E6
+      tone(ac, out, { type: "sine", freq: f, freqEnd: f * 0.85, start: t + 0.18 * i, length: 0.8, peak: 0.13 - 0.03 * i, attack: 0.05 }));
+    wobbleTone(ac, out, { freq: 220, start: t, length: 1.0, peak: 0.08, attack: 0.3, rate: 3, depth: 3 });
+  },
+
+  // 국제우주정거장: 지구를 도는 연구소 → '삐빅' 신호 + 정거장 안의 낮은 기계음
+  iss() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    tone(ac, out, { type: "sine", freq: 120, start: t, length: 1.0, peak: 0.12, attack: 0.2 });
+    noise(ac, out, { start: t, length: 1.0, peak: 0.08, attack: 0.3, filter: "lowpass", from: 600, to: 600, q: 0.5 });
+    tone(ac, out, { type: "sine", freq: 1568, start: t + 0.2, length: 0.12, peak: 0.1 });
+    tone(ac, out, { type: "sine", freq: 2093, start: t + 0.36, length: 0.18, peak: 0.1 });
+  },
+
+  // 화성 탐사 로버: 바퀴로 달리는 로봇 → '위잉' 모터 소리 + 귀여운 로봇 신호
+  rover() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.45);
+    tone(ac, out, { type: "sawtooth", freq: 140, freqEnd: 220, start: t, length: 0.5, peak: 0.05, attack: 0.05 });
+    tone(ac, out, { type: "sawtooth", freq: 220, freqEnd: 160, start: t + 0.45, length: 0.4, peak: 0.04, attack: 0.05 });
+    [1319, 1760].forEach((f, i) =>
+      tone(ac, out, { type: "square", freq: f, start: t + 0.25 + 0.12 * i, length: 0.08, peak: 0.05 }));
+  },
+
+  // 제임스 웹: 금빛 거울이 펼쳐져요 → 하나씩 열리는 반짝임 + 맑은 울림
+  jwst() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    [587.3, 740, 880, 1174.7, 1480].forEach((f, i) =>                                            // D5 F#5 A5 D6 F#6
+      tone(ac, out, { type: "triangle", freq: f, start: t + 0.06 * i, length: 0.6, peak: 0.09 }));
+    tone(ac, out, { type: "sine", freq: 293.7, start: t, length: 1.1, peak: 0.1, attack: 0.3 });
+  },
+
+  // 다누리: 달 주위를 빙글빙글 → 오르내리며 도는 부드러운 소리
+  danuri() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.5);
+    wobbleTone(ac, out, { freq: 660, start: t, length: 1.0, peak: 0.12, attack: 0.15, rate: 2.5, depth: 60 });
+    tone(ac, out, { type: "sine", freq: 1320, start: t + 0.5, length: 0.4, peak: 0.06 });
+  },
+
+  // 아르테미스: 다시 달로! → 발사음 위로 힘차게 솟는 화음
+  artemis() {
+    const ac = getAudio(), t = ac.currentTime, out = makeMaster(ac, 0.55);
+    noise(ac, out, { start: t, length: 0.9, peak: 0.3, attack: 0.15, filter: "lowpass", from: 200, to: 1500, q: 0.7 });
+    [523.3, 659.3, 784, 1046.5].forEach((f, i) =>                                                // C5 E5 G5 C6
+      tone(ac, out, { type: "sine", freq: f, start: t + 0.3 + 0.07 * i, length: 0.7, peak: 0.1, attack: 0.05 }));
+  }
+});
+
 // ---------- 연결 ----------
 function playSfx(el) {
   const fn = SFX[el.dataset.sfx];
