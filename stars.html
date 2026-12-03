@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>별과 은하 | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/stars.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>우주과학 탐험</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html" class="active">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>STARS &amp; GALAXIES</small>
+    <h1>별과 은하</h1>
+    <p>별은 어떻게 태어나고 죽을까요? 수천억 개의 별이 모인 은하의 모습도 살펴봐요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <!-- 소개 블록 (한 줄 전체) -->
+      <div class="intro-block star-intro clickable" data-modal="quiz-modal" data-quiz="stars" data-title="별과 은하 퀴즈" data-sfx="star" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="star-visual"></div>
+        <div>
+          <h3>✨ 별이란?</h3>
+          <p>스스로 빛과 열을 내는 뜨거운 가스 덩어리예요. 중심에서 수소가 헬륨으로 바뀌는 핵융합이 일어나며 에너지를 만들어요. 태양도 별이고, 이런 별이 수천억 개 모이면 은하가 돼요.</p>
+          <span class="quiz-hint">🧩 눌러서 별과 은하 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="별과 은하 알아보기">
+        <button role="tab" id="tab-life" aria-controls="life" aria-selected="true" class="active" data-target="life">
+          <span class="tab-dot life"></span>별의 일생
+        </button>
+        <button role="tab" id="tab-galaxies" aria-controls="galaxies" aria-selected="false" data-target="galaxies">
+          <span class="tab-dot galaxies"></span>은하의 종류
+        </button>
+      </nav>
+
+      <!-- 2열: 별의 일생 4단계 -->
+      <section class="tab-panel" id="life" role="tabpanel" aria-labelledby="tab-life">
+        <h2 class="section-title">별의 일생</h2>
+        <p class="group-desc">별도 태어나고, 살다가, 마지막을 맞아요. 큰 별일수록 더 짧고 화려하게 살아요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="nebula" data-title="성운 퀴즈" data-sfx="nebula" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb nebula"></div>
+            <div class="order">STEP 1</div>
+            <h3>성운</h3>
+            <p>우주에 떠 있는 가스와 먼지 구름이에요. 중력으로 뭉치면서 그 안에서 새로운 별이 태어나요.</p>
+            <dl>
+              <dt>정체</dt><dd>가스와 먼지 구름</dd>
+              <dt>역할</dt><dd>별이 태어나는 곳</dd>
+              <dt>예</dt><dd>오리온 대성운</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 성운 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="mainseq" data-title="주계열성 퀴즈" data-sfx="mainseq" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb mainseq"></div>
+            <div class="order">STEP 2</div>
+            <h3>주계열성</h3>
+            <p>중심에서 수소 핵융합을 하며 안정적으로 빛나는 시기예요. 별은 일생의 대부분을 이 단계로 보내요.</p>
+            <dl>
+              <dt>연료</dt><dd>수소 → 헬륨</dd>
+              <dt>기간</dt><dd>일생의 약 90%</dd>
+              <dt>예</dt><dd>지금의 태양</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 주계열성 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="giant" data-title="적색 거성 퀴즈" data-sfx="giant" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb giant"></div>
+            <div class="order">STEP 3</div>
+            <h3>적색 거성</h3>
+            <p>중심의 수소를 다 쓰면 별이 크게 부풀고 붉게 변해요. 태양 같은 별은 마지막에 백색 왜성으로 남아요.</p>
+            <dl>
+              <dt>크기</dt><dd>원래보다 수백 배</dd>
+              <dt>색</dt><dd>붉은색 (겉이 식어서)</dd>
+              <dt>예</dt><dd>베텔게우스 (적색 초거성)</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 적색 거성 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="supernova" data-title="초신성 퀴즈" data-sfx="supernova" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb supernova"></div>
+            <div class="order">STEP 4</div>
+            <h3>초신성</h3>
+            <p>아주 무거운 별이 일생의 마지막에 일으키는 거대한 폭발이에요. 뒤에 중성자별이나 블랙홀이 남아요.</p>
+            <dl>
+              <dt>밝기</dt><dd>은하 전체만큼 밝기도 함</dd>
+              <dt>남는 것</dt><dd>중성자별, 블랙홀</dd>
+              <dt>선물</dt><dd>무거운 원소를 우주에 뿌려요</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 초신성 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2열: 은하의 종류 4개 -->
+      <section class="tab-panel" id="galaxies" role="tabpanel" aria-labelledby="tab-galaxies">
+        <h2 class="section-title">은하의 종류</h2>
+        <p class="group-desc">은하는 생김새에 따라 크게 네 가지로 나눠요. (허블의 분류)</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="spiral" data-title="나선 은하 퀴즈" data-sfx="spiral" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb spiral"></div>
+            <div class="order">TYPE 1</div>
+            <h3>나선 은하</h3>
+            <p>둥근 중심부에서 소용돌이 모양의 팔이 뻗어 나와요. 팔에서는 새로운 별이 활발하게 태어나요.</p>
+            <dl>
+              <dt>모양</dt><dd>소용돌이 팔</dd>
+              <dt>특징</dt><dd>젊은 별이 많아요</dd>
+              <dt>예</dt><dd>안드로메다 은하</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 나선 은하 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="barred" data-title="막대 나선 은하 퀴즈" data-sfx="barred" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb barred"></div>
+            <div class="order">TYPE 2</div>
+            <h3>막대 나선 은하</h3>
+            <p>중심을 가로지르는 막대 모양 구조가 있고, 그 끝에서 나선팔이 뻗어 나와요. 우리은하도 여기에 속해요.</p>
+            <dl>
+              <dt>모양</dt><dd>막대 + 나선팔</dd>
+              <dt>특징</dt><dd>나선 은하의 약 2/3</dd>
+              <dt>예</dt><dd>우리은하</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 막대 나선 은하 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="elliptical" data-title="타원 은하 퀴즈" data-sfx="elliptical" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb elliptical"></div>
+            <div class="order">TYPE 3</div>
+            <h3>타원 은하</h3>
+            <p>나선팔 없이 공이나 럭비공 모양이에요. 가스가 적어 새 별이 거의 생기지 않고, 늙은 별이 많아요.</p>
+            <dl>
+              <dt>모양</dt><dd>둥근 공 ~ 길쭉한 타원</dd>
+              <dt>특징</dt><dd>늙고 붉은 별이 많아요</dd>
+              <dt>예</dt><dd>M87</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 타원 은하 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="irregular" data-title="불규칙 은하 퀴즈" data-sfx="irregular" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb irregular"></div>
+            <div class="order">TYPE 4</div>
+            <h3>불규칙 은하</h3>
+            <p>정해진 모양이 없는 은하예요. 다른 은하의 중력에 끌려 모양이 흐트러진 경우가 많아요.</p>
+            <dl>
+              <dt>모양</dt><dd>일정하지 않음</dd>
+              <dt>크기</dt><dd>대부분 작아요</dd>
+              <dt>예</dt><dd>대마젤란 은하</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 불규칙 은하 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">우리은하와 이웃들</h2>
+        <p class="group-desc">우리가 사는 곳은 우주에서 어디쯤일까요?</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🌌 우리은하</h4>
+            <p>지름 약 10만 광년, 별이 수천억 개 모인 막대 나선 은하예요. 태양계는 중심에서 약 2만 6천 광년 떨어진 나선팔에 있어요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🌀 안드로메다 은하</h4>
+            <p>약 250만 광년 떨어진 가장 가까운 큰 은하예요. 약 45억 년 뒤에는 우리은하와 부딪쳐 합쳐질 거예요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🏘️ 국부 은하군</h4>
+            <p>우리은하, 안드로메다 은하, 마젤란 은하 등 50개가 넘는 은하가 모인 우리의 은하 동네예요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 가운데 팝업: 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">별과 은하 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 우주과학 탐험 · 광년 = 빛이 1년 동안 가는 거리 (약 9조 5천억 km)</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

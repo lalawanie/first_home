@@ -1,0 +1,91 @@
+/* =========================================
+   블랙홀 페이지(blackhole.html) 전용 스타일
+   공통 스타일(style.css) 다음에 연결해요.
+   탭·카드·2열/1열 같은 공통 부품은 style.css에 있어요.
+   ========================================= */
+
+/* ---------- 블랙홀 (소개 블록 그림) ---------- */
+.bh {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 36%, #fff3d6 39%, #ffb35c 43%, #ff6a2a 50%, rgba(140, 40, 10, 0.55) 58%, transparent 68%);
+  box-shadow: 0 0 40px rgba(255, 140, 60, 0.3), 0 0 90px rgba(201, 167, 255, 0.12);
+}
+/* 비스듬히 누운 강착 원반 */
+.bh::after {
+  content: "";
+  position: absolute;
+  left: -22px; top: 46px;
+  width: 154px; height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, transparent 30%, rgba(255, 170, 80, 0.75) 45%, rgba(255, 90, 30, 0.35) 65%, transparent 75%);
+  transform: rotate(-12deg);
+}
+/* 블랙홀 블록은 마우스를 올리면 보랏빛 */
+.bh-intro.clickable:hover,
+.bh-intro.clickable:focus-visible {
+  border-color: var(--accent-2);
+  box-shadow: 0 8px 30px rgba(201, 167, 255, 0.12);
+}
+
+/* ---------- 탭 앞의 작은 점 ---------- */
+.tab-dot.structure { background: radial-gradient(circle, #000 40%, #ffb35c 48%, #ff6a2a 62%, transparent 72%); box-shadow: 0 0 6px rgba(255, 150, 60, 0.6); }
+.tab-dot.types     { background: radial-gradient(circle, #000 35%, var(--accent-2) 55%, transparent 72%); box-shadow: 0 0 6px rgba(201, 167, 255, 0.6); }
+
+/* ---------- 카드 그림 색 ---------- */
+/* 사건의 지평선: 까만 원 + 얇은 빛 테두리 */
+.orb.horizon      { background: radial-gradient(circle, #000 60%, #ffe2b0 64%, rgba(255, 170, 80, 0.4) 70%, transparent 74%); }
+/* 특이점: 까만 원 한가운데 하얀 점 */
+.orb.singularity  { background: radial-gradient(circle, #fff 0 5%, #c9a7ff 8%, #000 14%, #000 60%, rgba(201, 167, 255, 0.35) 68%, transparent 74%); }
+/* 강착 원반: 불타는 고리 */
+.orb.disk         { background: radial-gradient(circle, #000 30%, #fff1cc 34%, #ffb35c 42%, #ff5a1f 55%, rgba(120, 30, 10, 0.5) 64%, transparent 72%); }
+/* 제트: 까만 원 위아래로 뻗는 빛줄기 */
+.orb.jet          { background: radial-gradient(circle, #000 34%, #ffb35c 40%, rgba(255, 106, 42, 0.5) 50%, transparent 58%); }
+.orb.jet::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: -18px;
+  width: 6px; height: 90px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent, rgba(159, 180, 255, 0.9) 25%, transparent 45%, transparent 55%, rgba(159, 180, 255, 0.9) 75%, transparent);
+  border-radius: 3px;
+}
+/* 항성 블랙홀: 작고 푸른빛 */
+.orb.stellar      { background: radial-gradient(circle, #000 22%, #bcd0ff 27%, rgba(80, 120, 255, 0.5) 38%, transparent 50%); }
+/* 초대질량 블랙홀: 크고 금빛 */
+.orb.supermassive { background: radial-gradient(circle, #000 52%, #fff1cc 56%, #ffb35c 62%, rgba(255, 106, 42, 0.45) 70%, transparent 76%); box-shadow: 0 0 22px rgba(255, 150, 60, 0.35); }
+/* 중간질량 블랙홀: 중간 크기, 보랏빛 */
+.orb.intermediate { background: radial-gradient(circle, #000 36%, #e6d6ff 41%, rgba(201, 167, 255, 0.55) 52%, transparent 62%); }
+/* 원시 블랙홀: 아주 작은 점들 */
+.orb.primordial {
+  background:
+    radial-gradient(circle at 30% 35%, #000 0 4px, #c9a7ff 5px, transparent 8px),
+    radial-gradient(circle at 68% 30%, #000 0 3px, #9fb4ff 4px, transparent 7px),
+    radial-gradient(circle at 52% 70%, #000 0 4px, #ffb35c 5px, transparent 8px),
+    radial-gradient(circle, rgba(159, 180, 255, 0.12) 0 60%, transparent 70%);
+}
+
+/* ---------- 블랙홀: 빨려 들어가는 연출 ---------- */
+.sfx-pulse .bh { animation: sfxBhPulse 1s ease-in-out; }
+.sfx-pulse .bh::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  border: 2px solid rgba(201, 167, 255, 0.8);
+  animation: sfxRingIn 1s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes sfxBhPulse {
+  0%   { transform: scale(1)    rotate(0deg); }
+  40%  { transform: scale(0.82) rotate(-25deg); box-shadow: 0 0 70px rgba(201, 167, 255, 0.6), 0 0 140px rgba(255, 140, 60, 0.35); }
+  100% { transform: scale(1)    rotate(0deg); }
+}
+/* 고리가 바깥에서 안으로 빨려 들어가요 */
+@keyframes sfxRingIn {
+  from { transform: scale(1.6); opacity: 0; }
+  30%  { opacity: 1; }
+  to   { transform: scale(0.3); opacity: 0; }
+}

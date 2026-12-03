@@ -1,0 +1,61 @@
+/* =========================================
+   태양계 페이지(solar.html) 전용 스타일
+   공통 스타일(style.css) 다음에 연결해요.
+   탭·카드·2열/1열 같은 공통 부품은 style.css에 있어요.
+   ========================================= */
+
+/* ---------- 태양 (소개 블록 그림) ---------- */
+.sun {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d8, #ffcf6b 35%, #e8892e 70%, #7a3a12);
+  box-shadow: 0 0 40px rgba(255, 190, 90, 0.35), 0 0 90px rgba(255, 160, 60, 0.15);
+}
+/* 태양 블록은 마우스를 올리면 주황빛 */
+.sun-intro.clickable:hover,
+.sun-intro.clickable:focus-visible {
+  border-color: rgba(255, 190, 90, 0.6);
+  box-shadow: 0 8px 30px rgba(255, 170, 70, 0.1);
+}
+
+/* ---------- 탭 앞의 작은 점 ---------- */
+.tab-dot.terrestrial { background: radial-gradient(circle at 30% 30%, #bfe6ff, #3b7fd1 55%, #1b3f73); }
+.tab-dot.jovian      { background: repeating-linear-gradient(170deg, #e8cfa8 0 3px, #b98a5c 3px 5px); }
+
+/* ---------- 행성 그림 색 ---------- */
+.orb.mercury { background: radial-gradient(circle at 30% 30%, #d6d1cc, #8c8580 60%, #3a3633); }
+.orb.venus   { background: radial-gradient(circle at 30% 30%, #fff1cf, #e3bb76 55%, #7d5a26); }
+.orb.earth   { background: radial-gradient(circle at 30% 30%, #bfe6ff, #3b7fd1 50%, #1b3f73); box-shadow: 0 0 14px rgba(80, 150, 255, 0.35); }
+.orb.mars    { background: radial-gradient(circle at 30% 30%, #ffc2a3, #d0603a 55%, #6b2410); }
+.orb.jupiter { background: repeating-linear-gradient(170deg, #e8cfa8 0 6px, #b98a5c 6px 10px, #d9b98c 10px 15px); box-shadow: inset -10px -6px 16px rgba(0, 0, 0, 0.55); }
+.orb.saturn  { background: radial-gradient(circle at 30% 30%, #fff0c9, #d8bb7c 55%, #7b6332); }
+.orb.saturn::after {
+  content: "";
+  position: absolute;
+  left: -14px; top: 21px;
+  width: 82px; height: 12px;
+  border: 2px solid rgba(232, 214, 168, 0.7);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.orb.uranus  { background: radial-gradient(circle at 30% 30%, #e3ffff, #8fd8e0 55%, #2f6f78); }
+.orb.neptune { background: radial-gradient(circle at 30% 30%, #c9d8ff, #3c5fd6 55%, #14246b); }
+
+/* ---------- 태양: 금빛으로 크게 타오르는 연출 ---------- */
+.sfx-pulse .sun { animation: sfxSunPulse 1s ease-out; }
+.sfx-pulse .sun::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 200, 100, 0.85);
+  animation: sfxRing 1s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes sfxSunPulse {
+  0%   { transform: scale(1);    box-shadow: 0 0 40px rgba(255, 190, 90, 0.35); }
+  35%  { transform: scale(1.12); box-shadow: 0 0 80px rgba(255, 200, 100, 0.9), 0 0 160px rgba(255, 150, 50, 0.5); }
+  100% { transform: scale(1);    box-shadow: 0 0 40px rgba(255, 190, 90, 0.35), 0 0 90px rgba(255, 160, 60, 0.15); }
+}

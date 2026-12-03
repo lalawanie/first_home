@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar3d.css">
+</head>
+<body class="page-3d">
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>우주과학 탐험</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html" class="active">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <!-- 3D 우주 공간 -->
+  <section class="space3d" id="space3d" aria-label="3D 태양계">
+    <div class="space-canvas" id="space-canvas"></div>
+    <div class="space-labels" id="space-labels"></div>
+
+    <!-- 왼쪽 위: 제목 + 천체 바로가기 -->
+    <div class="space-ui space-top">
+      <small>SOLAR SYSTEM 3D</small>
+      <h1>태양계 3D</h1>
+      <div class="space-chips" id="space-chips" role="toolbar" aria-label="천체 바로가기"></div>
+    </div>
+
+    <!-- 오른쪽: 선택한 천체 정보 -->
+    <aside class="space-panel" id="space-panel" hidden>
+      <button class="modal-close space-panel-close" id="panel-close" aria-label="정보 닫기">✕</button>
+      <div class="order" id="panel-order"></div>
+      <h2 id="panel-name"></h2>
+      <div class="panel-en" id="panel-en"></div>
+      <p class="panel-desc" id="panel-desc"></p>
+      <dl class="panel-stats" id="panel-stats"></dl>
+      <button class="slide-btn primary panel-quiz" id="panel-quiz" data-modal="quiz-modal" aria-haspopup="dialog">🧩 문제 풀기</button>
+    </aside>
+
+    <!-- 아래: 시간·보기 조절 -->
+    <div class="space-ui space-bottom">
+      <button class="space-btn" id="btn-play" aria-pressed="false">⏸ 일시정지</button>
+      <label class="space-speed">
+        속도
+        <input type="range" id="speed" min="-1" max="1.3" step="0.01" value="0" aria-label="시간 속도">
+        <output id="speed-out">1×</output>
+      </label>
+      <span class="space-days" id="space-days">🗓 0일</span>
+      <button class="space-btn active" id="btn-orbits" aria-pressed="true">궤도</button>
+      <button class="space-btn active" id="btn-labels" aria-pressed="true">이름</button>
+      <button class="space-btn" id="btn-overview">전체 보기</button>
+    </div>
+
+    <div class="space-help">드래그: 회전 · 휠: 확대 · 오른쪽 드래그: 이동 · 천체 클릭: 자세히 보기</div>
+    <div class="space-loading" id="space-loading">
+      <div class="loading-orb"></div>
+      <p>우주를 만드는 중…</p>
+    </div>
+  </section>
+
+  <!-- 가운데 팝업: 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">태양계 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 우주과학 탐험 · 행성 크기와 거리는 보기 좋게 줄였어요 (실제 비율과 달라요)</footer>
+
+  <!-- Three.js (인터넷에서 불러와요) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/MaskPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/solar3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>블랙홀 | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blackhole.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>우주과학 탐험</a>
+    <nav>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html" class="active">블랙홀</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>BLACK HOLE</small>
+    <h1>블랙홀의 비밀</h1>
+    <p>빛조차 빠져나올 수 없는 우주의 구멍. 블랙홀의 구조와 종류를 알아봐요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <!-- 소개 블록 (한 줄 전체) -->
+      <div class="intro-block bh-intro clickable" data-modal="quiz-modal" data-quiz="blackhole" data-title="블랙홀 퀴즈" data-sfx="blackhole" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="bh"></div>
+        <div>
+          <h3>🕳️ 블랙홀이란?</h3>
+          <p>중력이 너무 강해서 빛조차 빠져나올 수 없는 천체예요. 아주 무거운 별이 일생의 마지막에 스스로 무너지며 만들어져요. 눈에는 보이지 않지만, 주변에서 빛나는 가스와 별의 움직임으로 찾아낼 수 있어요.</p>
+          <span class="quiz-hint">🧩 눌러서 블랙홀 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="블랙홀 알아보기">
+        <button role="tab" id="tab-structure" aria-controls="structure" aria-selected="true" class="active" data-target="structure">
+          <span class="tab-dot structure"></span>블랙홀의 구조
+        </button>
+        <button role="tab" id="tab-types" aria-controls="types" aria-selected="false" data-target="types">
+          <span class="tab-dot types"></span>블랙홀의 종류
+        </button>
+      </nav>
+
+      <!-- 2열: 블랙홀의 구조 4개 -->
+      <section class="tab-panel" id="structure" role="tabpanel" aria-labelledby="tab-structure">
+        <h2 class="section-title">블랙홀의 구조</h2>
+        <p class="group-desc">바깥부터 안쪽까지, 블랙홀을 이루는 네 가지 부분이에요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="horizon" data-title="사건의 지평선 퀴즈" data-sfx="horizon" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb horizon"></div>
+            <div class="order">PART 1</div>
+            <h3>사건의 지평선</h3>
+            <p>한 번 들어가면 빛조차 다시 나올 수 없는 경계선이에요. 블랙홀의 크기는 보통 이 경계로 정해요.</p>
+            <dl>
+              <dt>정체</dt><dd>눈에 보이지 않는 경계</dd>
+              <dt>특징</dt><dd>빛도 탈출 불가</dd>
+              <dt>별명</dt><dd>돌아올 수 없는 지점</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 사건의 지평선 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="singularity" data-title="특이점 퀴즈" data-sfx="singularity" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb singularity"></div>
+            <div class="order">PART 2</div>
+            <h3>특이점</h3>
+            <p>블랙홀 한가운데, 모든 질량이 한 점에 모여 있다고 생각되는 곳이에요. 지금의 물리학으로는 설명하기 어려워요.</p>
+            <dl>
+              <dt>위치</dt><dd>블랙홀의 중심</dd>
+              <dt>크기</dt><dd>이론상 거의 0</dd>
+              <dt>상태</dt><dd>아직 수수께끼</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 특이점 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="disk" data-title="강착 원반 퀴즈" data-sfx="disk" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb disk"></div>
+            <div class="order">PART 3</div>
+            <h3>강착 원반</h3>
+            <p>블랙홀 주위를 빠르게 돌며 빨려 들어가는 가스의 원반이에요. 마찰로 뜨겁게 달궈져 밝게 빛나요.</p>
+            <dl>
+              <dt>정체</dt><dd>뜨거운 가스와 먼지</dd>
+              <dt>온도</dt><dd>수백만 ℃ 이상</dd>
+              <dt>역할</dt><dd>블랙홀을 보이게 해요</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 강착 원반 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="jet" data-title="제트 퀴즈" data-sfx="jet" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb jet"></div>
+            <div class="order">PART 4</div>
+            <h3>제트</h3>
+            <p>일부 블랙홀은 양쪽 극에서 빛에 가까운 속도로 물질을 뿜어내요. 은하 밖까지 뻗어 나가기도 해요.</p>
+            <dl>
+              <dt>방향</dt><dd>양쪽 극</dd>
+              <dt>속도</dt><dd>빛에 가까움</dd>
+              <dt>길이</dt><dd>수천 광년 이상</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 제트 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2열: 블랙홀의 종류 4개 -->
+      <section class="tab-panel" id="types" role="tabpanel" aria-labelledby="tab-types">
+        <h2 class="section-title">블랙홀의 종류</h2>
+        <p class="group-desc">블랙홀은 무게(질량)에 따라 크게 네 가지로 나눠요.</p>
+        <div class="grid-2">
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="stellar" data-title="항성 블랙홀 퀴즈" data-sfx="stellar" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb stellar"></div>
+            <div class="order">TYPE 1</div>
+            <h3>항성 블랙홀</h3>
+            <p>태양보다 훨씬 무거운 별이 초신성 폭발을 일으킨 뒤, 남은 중심부가 무너져서 생겨요.</p>
+            <dl>
+              <dt>질량</dt><dd>태양의 수 배~수십 배</dd>
+              <dt>크기</dt><dd>지름 수십~수백 km</dd>
+              <dt>예</dt><dd>백조자리 X-1</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 항성 블랙홀 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="supermassive" data-title="초대질량 블랙홀 퀴즈" data-sfx="supermassive" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb supermassive"></div>
+            <div class="order">TYPE 2</div>
+            <h3>초대질량 블랙홀</h3>
+            <p>대부분의 큰 은하 중심에 있는 거대한 블랙홀이에요. 우리은하 중심에도 하나 있어요.</p>
+            <dl>
+              <dt>질량</dt><dd>태양의 수백만~수십억 배</dd>
+              <dt>위치</dt><dd>은하의 중심</dd>
+              <dt>예</dt><dd>궁수자리 A*, M87*</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 초대질량 블랙홀 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="intermediate" data-title="중간질량 블랙홀 퀴즈" data-sfx="intermediate" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb intermediate"></div>
+            <div class="order">TYPE 3</div>
+            <h3>중간질량 블랙홀</h3>
+            <p>항성 블랙홀과 초대질량 블랙홀 사이의 크기예요. 후보는 있지만 아직 찾기 어려워요.</p>
+            <dl>
+              <dt>질량</dt><dd>태양의 수백~수십만 배</dd>
+              <dt>위치</dt><dd>별이 빽빽한 성단 등</dd>
+              <dt>상태</dt><dd>연구 중</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 중간질량 블랙홀 문제 풀기</span>
+          </div>
+          <div class="info-card clickable" data-modal="quiz-modal" data-quiz="primordial" data-title="원시 블랙홀 퀴즈" data-sfx="primordial" role="button" tabindex="0" aria-haspopup="dialog">
+            <div class="orb primordial"></div>
+            <div class="order">TYPE 4</div>
+            <h3>원시 블랙홀</h3>
+            <p>우주가 막 태어났을 때 생겼을 거라고 생각하는 블랙홀이에요. 아직 발견되지 않았어요.</p>
+            <dl>
+              <dt>질량</dt><dd>아주 작을 수도 있음</dd>
+              <dt>생긴 때</dt><dd>빅뱅 직후</dd>
+              <dt>상태</dt><dd>가설</dd>
+            </dl>
+            <span class="quiz-hint">🧩 눌러서 원시 블랙홀 문제 풀기</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">블랙홀 관측의 역사</h2>
+        <p class="group-desc">보이지 않는 블랙홀을 사람들은 어떻게 찾아냈을까요?</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🌊 2015년 · 중력파</h4>
+            <p>두 블랙홀이 합쳐질 때 생긴 시공간의 물결(중력파)을 라이고(LIGO)가 처음 잡아냈어요.</p>
+          </div>
+          <div class="family-item">
+            <h4>📷 2019년 · 첫 사진</h4>
+            <p>사건의 지평선 망원경(EHT)이 M87 은하 중심 블랙홀의 그림자를 처음 찍었어요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🌌 2022년 · 우리은하</h4>
+            <p>우리은하 중심에 있는 블랙홀 궁수자리 A*의 모습도 사진으로 공개됐어요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 가운데 팝업: 블랙홀 퀴즈 (슬라이드형) -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">블랙홀 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 우주과학 탐험 · 광년 = 빛이 1년 동안 가는 거리 (약 9조 5천억 km)</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>

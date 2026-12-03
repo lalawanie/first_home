@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <header>
+    <a class="logo" href="index.html"><span class="logo-dot"></span>우주과학 탐험</a>
+    <nav>
+      <a href="solar.html" class="active">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="stars.html">별과 은하</a>
+      <a href="blackhole.html">블랙홀</a>
+      <a href="index.html#explore">우주 탐사</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <small>SOLAR SYSTEM</small>
+    <h1>태양계 여행</h1>
+    <p>태양을 중심으로 도는 8개의 행성을 가까운 순서대로 만나 봐요.</p>
+  </section>
+
+  <div class="layout no-sidebar">
+    <main>
+      <div class="intro-block sun-intro clickable" data-modal="quiz-modal" data-quiz="solar" data-title="태양계 퀴즈" data-sfx="sun" role="button" tabindex="0" aria-haspopup="dialog">
+        <div class="sun"></div>
+        <div>
+          <h3>☀️ 태양</h3>
+          <p>태양계의 중심에 있는 별이에요. 태양계 전체 질량의 약 99.8%를 차지하고, 지름은 지구의 약 109배예요. 모든 행성은 태양의 중력에 붙잡혀 그 주위를 돌아요.</p>
+          <span class="quiz-hint">🧩 눌러서 태양계 문제 풀기</span>
+        </div>
+      </div>
+
+      <!-- 행성 전환 네비게이션 바 -->
+      <nav class="tab-bar" role="tablist" aria-label="행성 종류">
+        <button role="tab" id="tab-terrestrial" aria-controls="terrestrial" aria-selected="true" class="active" data-target="terrestrial">
+          <span class="tab-dot terrestrial"></span>지구형 행성
+        </button>
+        <button role="tab" id="tab-jovian" aria-controls="jovian" aria-selected="false" data-target="jovian">
+          <span class="tab-dot jovian"></span>목성형 행성
+        </button>
+      </nav>
+
+      <!-- 2열: 지구형 행성 4개 -->
+      <section class="tab-panel" id="terrestrial" role="tabpanel" aria-labelledby="tab-terrestrial">
+      <h2 class="section-title">지구형 행성</h2>
+      <p class="group-desc">수성·금성·지구·화성. 크기가 작고 단단한 암석 표면을 가지고 있어요.</p>
+      <div class="grid-2">
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="mercury" data-title="수성 퀴즈" data-sfx="mercury" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb mercury"></div>
+          <div class="order">PLANET 1</div>
+          <h3>수성</h3>
+          <p>태양에서 가장 가깝고 가장 작은 행성이에요. 낮과 밤의 온도 차이가 아주 커요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 4,880 km</dd>
+            <dt>태양과 거리</dt><dd>약 0.39 AU</dd>
+            <dt>위성</dt><dd>없음</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 수성 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="venus" data-title="금성 퀴즈" data-sfx="venus" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb venus"></div>
+          <div class="order">PLANET 2</div>
+          <h3>금성</h3>
+          <p>두꺼운 대기가 열을 가둬 태양계에서 가장 뜨거운 행성이에요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 12,100 km</dd>
+            <dt>태양과 거리</dt><dd>약 0.72 AU</dd>
+            <dt>위성</dt><dd>없음</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 금성 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="earth" data-title="지구 퀴즈" data-sfx="earth" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb earth"></div>
+          <div class="order">PLANET 3</div>
+          <h3>지구</h3>
+          <p>액체 상태의 물과 생명이 있는 것으로 알려진 유일한 행성이에요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 12,740 km</dd>
+            <dt>태양과 거리</dt><dd>1 AU</dd>
+            <dt>위성</dt><dd>1개 (달)</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 지구 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="mars" data-title="화성 퀴즈" data-sfx="mars" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb mars"></div>
+          <div class="order">PLANET 4</div>
+          <h3>화성</h3>
+          <p>붉은 흙으로 덮인 '붉은 행성'. 여러 탐사 로버가 지금도 조사하고 있어요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 6,780 km</dd>
+            <dt>태양과 거리</dt><dd>약 1.52 AU</dd>
+            <dt>위성</dt><dd>2개</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 화성 문제 풀기</span>
+        </div>
+      </div>
+      </section>
+
+      <!-- 2열: 목성형 행성 4개 -->
+      <section class="tab-panel" id="jovian" role="tabpanel" aria-labelledby="tab-jovian">
+      <h2 class="section-title">목성형 행성</h2>
+      <p class="group-desc">목성·토성·천왕성·해왕성. 크기가 크고, 단단한 땅 대신 두꺼운 가스로 덮여 있으며 모두 고리가 있어요.</p>
+      <div class="grid-2">
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="jupiter" data-title="목성 퀴즈" data-sfx="jupiter" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb jupiter"></div>
+          <div class="order">PLANET 5</div>
+          <h3>목성</h3>
+          <p>태양계에서 가장 큰 가스 행성이에요. 거대한 폭풍 '대적점'이 유명해요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 139,800 km</dd>
+            <dt>태양과 거리</dt><dd>약 5.2 AU</dd>
+            <dt>위성</dt><dd>90개 이상</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 목성 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="saturn" data-title="토성 퀴즈" data-sfx="saturn" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb saturn"></div>
+          <div class="order">PLANET 6</div>
+          <h3>토성</h3>
+          <p>얼음과 암석으로 된 아름다운 고리를 가진 행성이에요. 밀도가 물보다 낮아요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 116,500 km</dd>
+            <dt>태양과 거리</dt><dd>약 9.5 AU</dd>
+            <dt>위성</dt><dd>100개 이상</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 토성 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="uranus" data-title="천왕성 퀴즈" data-sfx="uranus" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb uranus"></div>
+          <div class="order">PLANET 7</div>
+          <h3>천왕성</h3>
+          <p>자전축이 거의 옆으로 누워 있어 굴러가듯 태양을 도는 얼음 행성이에요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 50,700 km</dd>
+            <dt>태양과 거리</dt><dd>약 19.2 AU</dd>
+            <dt>위성</dt><dd>27개 이상</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 천왕성 문제 풀기</span>
+        </div>
+        <div class="info-card clickable" data-modal="quiz-modal" data-quiz="neptune" data-title="해왕성 퀴즈" data-sfx="neptune" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="orb neptune"></div>
+          <div class="order">PLANET 8</div>
+          <h3>해왕성</h3>
+          <p>태양계 가장 바깥의 푸른 행성으로, 태양계에서 가장 강한 바람이 불어요.</p>
+          <dl>
+            <dt>지름</dt><dd>약 49,200 km</dd>
+            <dt>태양과 거리</dt><dd>약 30.1 AU</dd>
+            <dt>위성</dt><dd>14개 이상</dd>
+          </dl>
+          <span class="quiz-hint">🧩 눌러서 해왕성 문제 풀기</span>
+        </div>
+      </div>
+      </section>
+
+      <!-- 1열: 한 줄 전체 블록 -->
+      <section class="block-1">
+        <h2 class="section-title">태양계의 다른 식구들</h2>
+        <p class="group-desc">태양계에는 행성 말고도 태양 주위를 도는 천체가 아주 많아요.</p>
+        <div class="family">
+          <div class="family-item">
+            <h4>🪨 소행성대</h4>
+            <p>화성과 목성 사이에 수많은 암석 조각이 띠를 이루며 태양을 돌고 있어요.</p>
+          </div>
+          <div class="family-item">
+            <h4>🧊 왜소행성</h4>
+            <p>명왕성, 세레스처럼 행성보다 작아 '왜소행성'으로 분류된 천체예요.</p>
+          </div>
+          <div class="family-item">
+            <h4>☄️ 혜성</h4>
+            <p>얼음과 먼지로 된 천체로, 태양에 가까워지면 긴 꼬리가 생겨요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- 가운데 팝업: 태양계 퀴즈 -->
+  <dialog class="modal" id="quiz-modal" aria-labelledby="quiz-modal-title">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h2 class="section-title" id="quiz-modal-title">태양계 퀴즈</h2>
+        <button class="modal-close" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="score">맞힌 문제 <b id="score">0</b> / <span id="total">0</span></div>
+      <div id="quiz-list" data-mode="slide"></div>
+      <button class="reset" id="reset">다시 풀기</button>
+    </div>
+  </dialog>
+
+  <footer>&copy; 2026 우주과학 탐험 · 1 AU = 태양과 지구 사이 거리 (약 1억 5천만 km)</footer>
+
+  <script src="js/tabs.js"></script>
+  <script src="data/quiz-data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/sfx.js"></script>
+</body>
+</html>
